@@ -1,0 +1,24 @@
+# One-click backend deploy on Render: Dashboard → New → Blueprint → pick this repo.
+# Runs the API *and* the Telegram bot (webhook) in one free web service.
+services:
+  - type: web
+    name: mamaspace-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false   # e.g. https://mamaspace.vercel.app
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
