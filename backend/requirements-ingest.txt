@@ -1,0 +1,9 @@
+# Only needed on your laptop when (re)building the knowledge base: python ingest.py
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+sentence-transformers
+pypdf
+psycopg2-binary
+pgvector
+python-dotenv

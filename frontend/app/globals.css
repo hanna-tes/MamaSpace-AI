@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/*
+  MamaSpace palette, taken from a woven tibeb border:
+  jade and berry threads on netela white, with Adey Abeba gold
+  (the Meskel daisy of the Ethiopian new year) as the colour of hope.
+*/
+@theme {
+  --color-netela: #f7f5fa;      /* page background: cool, soft white */
+  --color-linen: #ffffff;       /* raised surfaces */
+  --color-ink: #2b2240;         /* text: deep plum ink */
+  --color-ink-soft: #5d5470;    /* secondary text */
+  --color-jade: #2f7d6b;        /* primary actions */
+  --color-jade-deep: #22604f;
+  --color-jade-mist: #e3f0ec;
+  --color-adey: #e2a93b;        /* Adey Abeba gold: highlights */
+  --color-adey-mist: #fbf0d9;
+  --color-berry: #b04a72;       /* the mother's own messages */
+  --color-berry-mist: #f6e7ee;
+  --color-line: #e4dfea;
+  --color-alarm: #b3261e;       /* crisis only, never decoration */
+  --color-alarm-mist: #fdecea;
+
+  --font-sans: var(--font-atkinson), var(--font-noto-ethiopic), system-ui, sans-serif;
+  --font-display: var(--font-young-serif), var(--font-noto-serif-ethiopic), Georgia, serif;
+
+  --radius-bubble: 1.25rem;
+}
+
+html {
+  background: var(--color-netela);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px: easier for tired eyes */
+  line-height: 1.6;
+}
+
+/* Ethiopic script needs a touch more line height to breathe. */
+:lang(am) body {
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-adey);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Chat Markdown (in a layer so Tailwind utilities can override it) */
+@layer components {
+  .prose-mama p {
+    margin: 0 0 0.6em;
+  }
+  .prose-mama p:last-child {
+    margin-bottom: 0;
+  }
+  .prose-mama ul,
+  .prose-mama ol {
+    margin: 0.3em 0 0.7em;
+    padding-left: 1.2em;
+  }
+  .prose-mama ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-mama ul > li {
+    position: relative;
+    padding-left: 1.25em;
+    margin: 0.35em 0;
+  }
+  .prose-mama ul > li::before {
+    /* tiny tibeb diamond instead of a bullet */
+    content: "";
+    position: absolute;
+    left: 0.2em;
+    top: 0.62em;
+    width: 0.45em;
+    height: 0.45em;
+    background: var(--color-adey);
+    transform: rotate(45deg);
+  }
+  .prose-mama strong {
+    font-weight: 700;
+    color: var(--color-jade-deep);
+  }
+}
+
+/* Recording pulse: only motion in the app, and only while the mic is live. */
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(176 74 114 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(176 74 114 / 0);
+  }
+}
+.recording {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+/* Typing dots */
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.dot {
+  animation: dot 1.2s infinite;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording,
+  .dot {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
