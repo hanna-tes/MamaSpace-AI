@@ -1,15 +1,15 @@
-# 🤱 MamaSpace AI: A Guardrailed GenAI RAG for Maternal Mental Wellbeing
+# 🤱 MamaSpeace AI: A Guardrailed GenAI RAG for Maternal Mental Wellbeing
 
 Built with deep personal passion and clinical rigor to provide safe, empathetic and immediate support for mothers navigating postpartum mental health challenges.
 
 ## 🌸 The mission
-The postpartum period can be incredibly isolating. As a mother who has personally experienced postpartum anxiety, I built MamaSpace to bridge the gap between clinical mental health resources and a mother's immediate need for empathetic support.
+The postpartum period can be incredibly isolating. As a mother who has personally experienced postpartum anxiety, I built MamaSpeace to bridge the gap between clinical mental health resources and a mother's immediate need for empathetic support.
 
 While it is designed for maternal mental health, the architecture is directly applicable to supporting vulnerable young women and adolescent mothers in the Global South, in line with organizations scaling safe, AI-augmented behavioral interventions.
 
-**Accessibility first:** MamaSpace runs on **the web and on Telegram**. Mothers can **type or send voice notes** in **Amharic, English or French**, and the whole experience (menus, check-ins, crisis help) switches to the language they choose.
+**Accessibility first:** MamaSpeace runs on **the web and on Telegram**. Mothers can **type or send voice notes** in **Amharic, English or French**, and the whole experience (menus, check-ins, crisis help) switches to the language they choose.
 
-**Privacy first:** MamaSpace **saves nothing about mothers**. Conversations and check-ins stay on the mother's own phone (web) or in her own Telegram chat.
+**Privacy first:** MamaSpeace **saves nothing about mothers**. Conversations and check-ins stay on the mother's own phone (web) or in her own Telegram chat.
 
 ---
 
@@ -88,8 +88,8 @@ render.yaml             one-click backend deploy
 **Prerequisites:** Python 3.11, Node 20+, a Neon (or local) Postgres with `pgvector`, a Groq API key and a Telegram bot token from @BotFather.
 
 ```bash
-git clone https://github.com/hanna-tes/MamaSpace-AI.git
-cd MamaSpace-AI
+git clone https://github.com/hanna-tes/MamaSpeace-AI.git
+cd MamaSpeace-AI
 
 # 1. Backend
 cd backend

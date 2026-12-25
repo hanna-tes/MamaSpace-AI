@@ -217,3 +217,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 data/
+
+# The Python template above ignores every lib/ folder; the website's lib/ is source code.
+!frontend/lib/

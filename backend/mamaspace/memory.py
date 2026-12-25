@@ -49,8 +49,14 @@ def recent(session_id: str) -> list[dict]:
         return []
     now = time.monotonic()
     _sweep(now)
-    entry = _store.get(anon_key(session_id))
-    return list(entry[1]) if entry else []
+    key = anon_key(session_id)
+    entry = _store.get(key)
+    if not entry:
+        return []
+    if now - entry[0] > _ttl():  # check this entry's own age; never rely on sweep order
+        _store.pop(key, None)
+        return []
+    return list(entry[1])
 
 
 def remember(session_id: str, user_text: str, assistant_text: str) -> None:

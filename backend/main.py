@@ -1,4 +1,4 @@
-"""MamaSpace API: serves the Next.js web app AND receives Telegram webhooks.
+"""MamaSpeace API: serves the Next.js web app AND receives Telegram webhooks.
 
 Privacy: this server stores nothing about mothers. No messages, check-ins or ids are
 written to the database or logs. See mamaspace/memory.py.
@@ -21,6 +21,7 @@ from mamaspace import chat, checkins, db, llm, rag
 from mamaspace.config import settings
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)  # its request logs include the Telegram bot token
 log = logging.getLogger("mamaspace")
 
 telegram_app = None  # set in lifespan when TELEGRAM_BOT_TOKEN is configured
@@ -64,7 +65,7 @@ async def lifespan(app: FastAPI):
     await db.close_pool()
 
 
-app = FastAPI(title="MamaSpace API", version="2.0", lifespan=lifespan)
+app = FastAPI(title="MamaSpeace API", version="2.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,

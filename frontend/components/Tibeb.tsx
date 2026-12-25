@@ -32,7 +32,7 @@ export function Tibeb({ className = "", height = 14 }: { className?: string; hei
   );
 }
 
-/** Small Adey Abeba flower, the MamaSpace mark. */
+/** Small Adey Abeba flower, the MamaSpeace mark. */
 export function AdeyMark({ size = 28, className = "" }: { size?: number; className?: string }) {
   const petals = Array.from({ length: 10 }, (_, i) => i * 36);
   return (

@@ -1,7 +1,7 @@
 """Postgres (Neon) access, READ-ONLY use: the clinical knowledge base.
 
 The database holds only the medical guideline chunks (LangChain's `langchain_pg_*`
-tables, built by ingest.py). MamaSpace never writes anything about mothers to it:
+tables, built by ingest.py). MamaSpeace never writes anything about mothers to it:
 no messages, no check-ins, no ids.
 """
 from __future__ import annotations
@@ -31,7 +31,14 @@ async def open_pool() -> None:
         check=AsyncConnectionPool.check_connection,
         kwargs={"autocommit": True},
     )
-    await pool.open(wait=True, timeout=30)
+    try:
+        await pool.open(wait=True, timeout=30)
+    except Exception:
+        # Never let a database problem stop the bot: answer without the guidelines instead.
+        log.error("Could not connect to the knowledge base (check DATABASE_URL); answering without it.")
+        await pool.close()
+        pool = None
+        return
     log.info("Knowledge-base connection ready.")
 
 

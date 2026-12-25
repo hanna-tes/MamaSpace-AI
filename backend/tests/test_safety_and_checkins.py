@@ -162,3 +162,42 @@ def test_memory_can_be_switched_off(monkeypatch):
     monkeypatch.setattr(memory, "settings", Settings(memory_minutes=0))
     memory.remember("tg:9", "a", "b")
     assert memory.recent("tg:9") == []
+
+
+# ---------------------------------------------------------------------------
+# Greetings → language picker
+# ---------------------------------------------------------------------------
+from mamaspace.greetings import greeting_lang
+
+
+@pytest.mark.parametrize("text,lang", [
+    ("hi", "en"), ("Hello!", "en"), ("hey 👋", "en"), ("Good morning", "en"),
+    ("ሰላም", "am"), ("ሰላም!", "am"), ("ሰላም ነሽ?", "am"), ("ጤና ይስጥልኝ", "am"), ("Selam", "am"), ("ሠላም", "am"),
+    ("Bonjour", "fr"), ("salut !", "fr"), ("Coucou 🌸", "fr"),
+])
+def test_greeting_detected(text, lang):
+    assert greeting_lang(text) == lang
+
+
+@pytest.mark.parametrize("text", [
+    "hi, I can't sleep", "ሰላም፣ በጣም ደክሞኛል", "bonjour je suis épuisée", "hi I want to die", "",
+])
+def test_longer_messages_are_not_greetings(text):
+    assert greeting_lang(text) is None
+
+
+# ---------------------------------------------------------------------------
+# Telegram texts fit Telegram's limits (skipped where python-telegram-bot isn't installed)
+# ---------------------------------------------------------------------------
+def test_telegram_texts_fit_limits():
+    tb = pytest.importorskip("mamaspace.telegram_bot")
+    for lang, p in tb.PROFILE.items():
+        assert len(p["name"]) <= 64, lang
+        assert len(p["short"]) <= 120, lang
+        assert len(p["about"]) <= 512, lang
+    for lang, t in tb.T.items():
+        for key, value in t.items():
+            if key.startswith("cmd_"):
+                assert 1 <= len(value) <= 256, (lang, key)
+        assert len(t["welcome"]) <= 4096
+        assert "MamaSpeace" in t["welcome"] and "የእናት ሰላም" in t["welcome"]

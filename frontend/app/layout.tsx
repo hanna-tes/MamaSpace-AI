@@ -11,8 +11,8 @@ const notoEthiopic = Noto_Sans_Ethiopic({ subsets: ["ethiopic"], variable: "--fo
 const notoSerifEthiopic = Noto_Serif_Ethiopic({ subsets: ["ethiopic"], variable: "--font-noto-serif-ethiopic" });
 
 export const metadata: Metadata = {
-  title: "MamaSpace · ማማስፔስ",
-  description: "Safe, bilingual support for mothers after birth, in Amharic and English.",
+  title: "MamaSpeace · የእናት ሰላም",
+  description: "MamaSpeace (የእናት ሰላም, a mother's peace): safe support for mothers after birth, in Amharic, English and French.",
 };
 
 export const viewport: Viewport = {

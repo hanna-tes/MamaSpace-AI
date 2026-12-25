@@ -212,9 +212,9 @@ _MOOD_REPLY = {
         "fr": "Je suis tellement contente de l'entendre ! Qu'est-ce qui vous a aidée aujourd'hui ? Gardez-le en tête pour les jours plus durs. 🌸",
     },
     "streak": {
-        "en": "I've noticed you've felt low for several check-ins in a row. Taking the 2-minute EPDS check could help you and a health worker understand what's going on.",
-        "am": "ለተከታታይ ቀናት ዝቅ ያለ ስሜት እንደተሰማሽ አስተውያለሁ። የ2 ደቂቃውን የEPDS መጠይቅ መሙላት አንቺና የጤና ባለሙያ ሁኔታውን እንድትረዱ ሊያግዝ ይችላል።",
-        "fr": "J'ai remarqué que vous vous sentez mal depuis plusieurs check-ins d'affilée. Le questionnaire EPDS de 2 minutes pourrait vous aider, vous et un professionnel de santé, à comprendre ce qui se passe.",
+        "en": "I've noticed you've felt low for several check-ins in a row. Taking the 2-minute emotional wellbeing check (EPDS) could help you and a health worker understand what's going on.",
+        "am": "ለተከታታይ ቀናት ዝቅ ያለ ስሜት እንደተሰማሽ አስተውያለሁ። የ2 ደቂቃውን የስሜት ጤንነት መጠይቅ (EPDS) መሙላት አንቺና የጤና ባለሙያ ሁኔታውን እንድትረዱ ሊያግዝ ይችላል።",
+        "fr": "J'ai remarqué que vous vous sentez mal depuis plusieurs check-ins d'affilée. Le questionnaire de bien-être émotionnel (EPDS) de 2 minutes pourrait vous aider, vous et un professionnel de santé, à comprendre ce qui se passe.",
     },
 }
 

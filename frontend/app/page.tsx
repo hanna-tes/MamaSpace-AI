@@ -67,17 +67,17 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="mt-14 grid gap-4 md:grid-cols-2">
-        <div className="rounded-[1.5rem] border border-line bg-linen p-6">
+      <section className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
+        <div className="min-w-0 rounded-[1.5rem] border border-line bg-linen p-5 sm:p-6">
           <h2 className="text-2xl">{t.homeCheckinTitle}</h2>
           <p className="mt-1 text-ink-soft">{t.homeCheckinBody}</p>
-          <div className="mt-5 flex justify-between gap-2" role="group" aria-label={t.homeCheckinTitle}>
+          <div className="mt-5 flex justify-between gap-1" role="group" aria-label={t.homeCheckinTitle}>
             {MOOD_EMOJI.map((e, i) => (
               <Link
                 key={e}
                 href={`/check-in?mood=${i + 1}`}
                 aria-label={t.moods[i]}
-                className="grid h-14 w-14 place-items-center rounded-full bg-netela text-3xl no-underline transition-transform hover:scale-110 hover:bg-adey-mist"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-netela text-2xl no-underline transition-transform hover:scale-110 hover:bg-adey-mist sm:h-14 sm:w-14 sm:text-3xl"
               >
                 {e}
               </Link>
@@ -87,7 +87,7 @@ export default function Home() {
 
         <Link
           href="/check-in?epds=1"
-          className="group flex flex-col justify-between rounded-[1.5rem] bg-ink p-6 text-white no-underline"
+          className="group flex min-w-0 flex-col justify-between rounded-[1.5rem] bg-ink p-5 text-white no-underline sm:p-6"
         >
           <div>
             <h2 className="text-2xl text-white">{t.homeEpdsTitle}</h2>

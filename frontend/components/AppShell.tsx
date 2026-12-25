@@ -43,10 +43,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <Tibeb height={10} />
       <header className="sticky top-0 z-20 border-b border-line bg-netela/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           <Link href="/" className="flex items-center gap-2 text-ink no-underline">
-            <AdeyMark size={30} />
-            <span className="font-display text-xl">{t.brand}</span>
+            <AdeyMark size={26} className="shrink-0" />
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-lg sm:text-xl">{t.brand}</span>
+              <span className="text-xs whitespace-nowrap text-ink-soft">
+                <span className="sm:hidden">{t.brandSubShort}</span>
+                <span className="hidden sm:inline">{t.brandSub}</span>
+              </span>
+            </span>
           </Link>
 
           <nav className="ml-6 hidden gap-1 md:flex" aria-label="Main">
@@ -64,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <label className="relative flex items-center rounded-full border border-line bg-linen text-sm text-ink-soft focus-within:border-jade hover:text-ink">
               <span className="sr-only">{t.language} / Language / ቋንቋ / Langue</span>
               <svg aria-hidden="true" className="pointer-events-none absolute left-2.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -74,7 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="cursor-pointer appearance-none bg-transparent py-1.5 pr-3 pl-7 outline-none"
+                className="cursor-pointer appearance-none bg-transparent py-1.5 pr-2.5 pl-7 outline-none sm:pr-3"
               >
                 {LANGS.map((l) => (
                   <option key={l.code} value={l.code}>
@@ -85,7 +91,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </label>
             <Link
               href="/help"
-              className="rounded-full bg-alarm px-3.5 py-1.5 text-sm font-bold text-white hover:bg-[#931f18]"
+              className="rounded-full bg-alarm px-3 py-1.5 text-sm font-bold whitespace-nowrap text-white hover:bg-[#931f18] sm:px-3.5"
             >
               {t.navHelp}
             </Link>
